@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://andriitab.github.io/livingpad/sitemap.xml
+Sitemap: https://andriitab.github.io/aurorapad/sitemap.xml
