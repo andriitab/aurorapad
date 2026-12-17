@@ -1,0 +1,2219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Aurora Pad — генератор північного ембієнту та атмосфери для музикантів і живої гри. Відкритий гармонійний простір полярних сутінок із місцем для акустичної гітари та фортепіано.">
+<meta name="keywords" content="aurora pad, генератор ембієнту онлайн, полярне сяйво пади, ambient pad web audio, фон для музики онлайн безкоштовно, генератор фону для музикантів, browser ambient pad synthesizer">
+<link rel="canonical" href="https://andriitab.github.io/livingpad/">
+<meta property="og:title" content="Aurora Pad">
+<meta property="og:description" content="Генератор північного ембієнту та атмосфери для музикантів і живої гри у стилістиці полярного сяйва.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andriitab.github.io/livingpad/">
+<meta property="og:image" content="https://andriitab.github.io/livingpad/icon-512.png">
+<meta property="og:image:alt" content="Aurora Pad — генератор північного ембієнту">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Aurora Pad">
+<meta name="twitter:description" content="Генератор північного ембієнту та атмосфери для музикантів і живої гри у стилістиці полярного сяйва.">
+<meta name="twitter:image" content="https://andriitab.github.io/livingpad/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#040812">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='bgG' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%2325123b'/%3E%3Cstop offset='65%25' stop-color='%23120c1d'/%3E%3Cstop offset='100%25' stop-color='%230d0a14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230d0a14'/%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23bgG)'/%3E%3Cg fill='%23b182d9'%3E%3Ccircle cx='32' cy='11' r='3.6'/%3E%3Ccircle cx='42.5' cy='13.8' r='2.8'/%3E%3Ccircle cx='50.2' cy='21.5' r='2.8'/%3E%3Ccircle cx='53' cy='32' r='2.8'/%3E%3Ccircle cx='50.2' cy='42.5' r='2.8'/%3E%3Ccircle cx='42.5' cy='50.2' r='2.8'/%3E%3Ccircle cx='32' cy='53' r='2.8'/%3E%3Ccircle cx='21.5' cy='50.2' r='2.8'/%3E%3Ccircle cx='13.8' cy='42.5' r='2.8'/%3E%3Ccircle cx='11' cy='32' r='2.8'/%3E%3Ccircle cx='13.8' cy='21.5' r='2.8'/%3E%3Ccircle cx='21.5' cy='13.8' r='2.8'/%3E%3C/g%3E%3Ctext x='32' y='40.5' text-anchor='middle' fill='%23f3effa' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='25'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Aurora Pad</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Aurora Pad",
+  "url": "https://andriitab.github.io/livingpad/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "inLanguage": ["uk", "en"],
+  "isAccessibleForFree": true,
+  "description": "Генератор північного ембієнту та атмосфери для музикантів і живої гри. Відкритий гармонійний простір полярних сутінок із місцем для акустичної гітари та фортепіано.",
+  "author": {
+    "@type": "Person",
+    "name": "Andrii Taborov",
+    "url": "https://andriitab.github.io/personal/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "UAH"
+  }
+}
+</script>
+<style>
+@property --h{syntax:'<number>';inherits:true;initial-value:212}
+@property --m{syntax:'<number>';inherits:true;initial-value:1}
+:root{
+  --h:212;--m:1;color-scheme:dark;
+  transition:--h 6s ease,--m 6s ease;
+  --bg:hsl(var(--h) 44% 4%);
+  --ink:hsl(var(--h) 35% 96%);
+  --mut:hsl(var(--h) 22% 62%);
+  --srf:hsl(var(--h) 34% 10%);
+  --line:hsl(var(--h) 34% 20%);
+  --acc:hsl(calc(var(--h) - 24) 96% calc(60% + var(--m)*5%));
+  --acc2:hsl(calc(var(--h) + 52) 88% 66%);
+  --on:hsl(var(--h) 55% 6%);
+  --glow:hsl(calc(var(--h) - 24) 92% 48%);
+  --font-ui:"Plus Jakarta Sans","Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono","Fira Code","SFMono-Regular",Consolas,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{
+  background:
+    radial-gradient(1500px 920px at 50% 8%, hsl(calc(var(--h) - 20) 84% 16% / .46), transparent 72%),
+    radial-gradient(1350px 980px at 84% 88%, hsl(calc(var(--h) + 60) 70% 11% / .28), transparent 76%),
+    var(--bg);
+  color:var(--ink);
+  font:400 14.5px/1.55 var(--font-ui);
+  overflow-x:hidden;
+}
+
+.aurora-sky{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.aurora-curtain{
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(
+      102deg,
+      transparent 0%,
+      color-mix(in srgb, var(--acc) 11%, transparent) 8%,
+      transparent 17%,
+      color-mix(in srgb, var(--acc2) 9%, transparent) 27%,
+      transparent 38%
+    ),
+    radial-gradient(ellipse 85% 75% at 50% 18%, color-mix(in srgb, var(--acc) 20%, transparent), transparent 78%);
+  opacity:.5;
+  transform-origin:50% 0%;
+  transition:opacity 1.2s ease;
+}
+body.live .aurora-curtain{
+  opacity:.8;
+  will-change:transform;
+  animation:curtainDrift 28s ease-in-out infinite alternate;
+}
+@keyframes curtainDrift{
+  0%{transform:translate3d(-2%,0,0) scaleY(.98)}
+  100%{transform:translate3d(2%,8px,0) scaleY(1.04)}
+}
+
+.aurora-stars{
+  position:absolute;
+  top:0;left:50%;
+  width:min(820px,130vw);
+  height:360px;
+  transform:translateX(-50%);
+  color:var(--acc);
+  opacity:.24;
+}
+
+main{
+  max-width:424px;
+  margin:0 auto;
+  padding:22px 18px 46px;
+  position:relative;
+  z-index:1;
+}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+h1{font:700 28px/1.15 var(--font-ui);margin:0;letter-spacing:-.015em}
+h1 .w2{
+  color:var(--acc);
+  font-weight:300;
+}
+.lang{
+  display:flex;gap:3px;padding:3px;
+  background:rgba(3,8,18,.78);
+  border:1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius:10px;
+}
+.lang button{
+  padding:4px 9px;border-radius:7px;border:none;
+  background:transparent;color:var(--mut);
+  font:600 11px var(--font-mono);letter-spacing:.04em;cursor:pointer;
+  transition:color .2s;
+}
+.lang button[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+
+p.lead{margin:0 0 18px;color:var(--mut);font-size:13.5px;line-height:1.55}
+
+.dial{position:relative;width:100%;max-width:376px;aspect-ratio:1;margin:4px auto 18px}
+.core{
+  position:absolute;inset:20%;border-radius:50%;
+  background:
+    radial-gradient(circle,
+      color-mix(in srgb, var(--glow) 56%, transparent) 0%,
+      color-mix(in srgb, var(--acc2) 24%, transparent) 42%,
+      transparent 70%);
+  opacity:.76;
+  transition:opacity .8s ease, transform 1s ease;
+  pointer-events:none;
+}
+body.live .core{
+  opacity:1;
+  will-change:transform;
+  animation:auroraPulse 11s ease-in-out infinite alternate;
+}
+@keyframes auroraPulse{
+  0%{transform:translate3d(0,0,0) scale(.95)}
+  100%{transform:translate3d(0,0,0) scale(1.06)}
+}
+
+.mid{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;pointer-events:none;z-index:2;
+}
+#chord{
+  font:700 42px/1 var(--font-ui);
+  letter-spacing:-.02em;
+  text-transform:none;
+  color:var(--ink);
+}
+
+.dial button.k-maj{
+  position:absolute;width:13.4%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--acc) 26%, var(--line));
+  background:radial-gradient(circle at 35% 30%, hsl(var(--h) 30% 17% / .88), hsl(var(--h) 38% 8% / .92));
+  color:var(--ink);font:600 13px var(--font-ui);padding:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;line-height:1;z-index:3;
+  transition:transform .18s ease, color .22s;
+}
+.dial button.k-maj:hover{transform:translate(-50%,-50%) scale(1.07)}
+
+.dial button.k-min{
+  position:absolute;width:9.4%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--acc2) 28%, var(--line));
+  background:hsl(var(--h) 36% 8% / .88);
+  color:var(--mut);font:600 9.8px var(--font-ui);padding:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;line-height:1;z-index:4;
+  transition:transform .18s ease, color .22s;
+}
+.dial button.k-min:hover{transform:translate(-50%,-50%) scale(1.08);color:var(--ink)}
+
+.dial button[aria-pressed="true"]{
+  background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--acc) 82%, #fff), var(--acc))!important;
+  color:var(--on)!important;
+  border-color:#ffffff!important;
+  font-weight:700!important;
+}
+
+.seg-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:14px}
+.seg-modes button{
+  padding:8px 5px;border-radius:12px;border:1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  background:rgba(4,10,22,.44);color:var(--ink);
+  font:600 11.5px var(--font-ui);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2;
+  transition:color .2s,opacity .2s;
+}
+.seg-modes button .m-chords{
+  font-family:var(--font-mono);
+  font-size:9.5px;font-weight:400;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+}
+.seg-modes button[aria-pressed="true"]{
+  background:color-mix(in srgb, var(--acc) 22%, rgba(6,16,32,.8));
+  border-color:var(--acc);
+  color:var(--ink);
+}
+.seg-modes button[aria-pressed="true"] .m-chords{color:var(--acc);opacity:1}
+
+#go{
+  width:100%;padding:14px;border-radius:14px;border:1px solid color-mix(in srgb, var(--acc) 85%, #fff);
+  background:linear-gradient(135deg, var(--acc), color-mix(in srgb, var(--acc2) 45%, var(--acc)));
+  color:var(--on);font:700 14.5px var(--font-ui);letter-spacing:.06em;
+  cursor:pointer;margin-top:2px;margin-bottom:8px;
+  transition:transform .15s;
+}
+#go:active{transform:scale(.99)}
+
+.hint{color:var(--mut);font-size:12px;margin:0 0 10px;text-align:center}
+#statusMsg{font-size:12px;color:var(--acc);text-align:center;min-height:16px;margin-bottom:4px}
+
+.controls-open{
+  margin-top:16px;
+}
+h2{
+  font:600 12.5px var(--font-ui);margin:0 0 10px;
+  color:var(--acc2);letter-spacing:.04em;
+  display:flex;align-items:center;gap:8px;
+}
+h2::before{content:"✦";color:var(--acc);font-size:11px}
+
+label.slider-row{display:grid;grid-template-columns:126px 1fr 40px;align-items:center;gap:10px;padding:6px 0;font-size:13px}
+label.slider-row span:first-child{color:var(--ink);font-weight:500}
+label.slider-row span:last-child{color:var(--acc);font:500 12px var(--font-mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--acc);margin:0;cursor:pointer}
+
+.trl{margin:16px 0 8px;color:var(--mut);font-size:11.5px;font-weight:500}
+.seg{display:flex;gap:7px;margin-bottom:4px}
+.seg button{
+  flex:1;padding:8px 4px;border-radius:10px;border:1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  background:rgba(4,10,22,.44);color:var(--ink);
+  font:600 11.5px var(--font-ui);cursor:pointer;
+  transition:color .2s;
+}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+
+.horizon-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top:20px;
+  padding:4px 0;
+  user-select:none;
+  touch-action:none;
+}
+.horizon-title{
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--acc2);
+  letter-spacing:.04em;
+  margin-bottom:10px;
+}
+.horizon-dial{
+  position:relative;
+  width:66px;
+  height:66px;
+  border-radius:50%;
+  cursor:ns-resize;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.horizon-dial svg{width:100%;height:100%;display:block;overflow:visible}
+.horizon-cap{
+  position:absolute;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, hsl(var(--h) 28% 20%), hsl(var(--h) 38% 8%));
+  border:1px solid color-mix(in srgb, var(--acc) 35%, var(--line));
+  pointer-events:none;
+}
+.horizon-ptr{
+  position:absolute;
+  width:2.5px;
+  height:14px;
+  top:4px;
+  left:50%;
+  margin-left:-1.25px;
+  border-radius:2px;
+  background:var(--acc);
+  transform-origin:1.25px 19px;
+  pointer-events:none;
+}
+.horizon-val{
+  margin-top:7px;
+  font:600 12px var(--font-mono);
+  color:var(--acc);
+}
+
+.story{margin-top:24px;color:var(--mut);font-size:12.5px;line-height:1.6}
+.about-seo{margin-top:12px;color:var(--mut);font-size:12.5px;line-height:1.6}
+.story a,.about-seo a,.free a{color:var(--acc);text-decoration:none;border-bottom:1px dashed color-mix(in srgb, var(--acc) 55%, transparent)}
+
+.free{margin-top:18px;padding:16px 14px;border-radius:16px;background:rgba(3,8,18,.34);border:1px solid color-mix(in srgb, var(--line) 55%, transparent);text-align:center;font-size:12.5px}
+.free h2{justify-content:center;margin-bottom:6px}
+.free p{color:var(--mut);margin:0}
+
+.jar-box{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.qr-wrap{background:#fff;padding:10px;border-radius:12px;line-height:0}
+.qr-wrap svg{width:140px;height:140px;display:block}
+.card-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.card-num{font-family:var(--font-mono);color:var(--ink);font-weight:600}
+.copy-btn{
+  padding:4px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--srf);color:var(--acc);font:600 11.5px var(--font-ui);cursor:pointer;
+}
+
+button:focus-visible,input:focus-visible,.horizon-dial:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){:root{transition:none}.core,.aurora-curtain{animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="aurora-sky" aria-hidden="true">
+  <div class="aurora-curtain"></div>
+  <svg class="aurora-stars" viewBox="0 0 800 360" fill="none">
+    <g stroke="currentColor" stroke-width="0.75">
+      <path d="M400 22 L402.2 33.8 L414 36 L402.2 38.2 L400 50 L397.8 38.2 L386 36 L397.8 33.8 Z" fill="currentColor" opacity="0.85"/>
+      <polyline points="400,36 355,64 318,86 286,118 242,115 228,148 272,154 286,118" opacity="0.42"/>
+      <circle cx="355" cy="64" r="1.6" fill="currentColor"/>
+      <circle cx="318" cy="86" r="1.8" fill="currentColor"/>
+      <circle cx="286" cy="118" r="1.5" fill="currentColor"/>
+      <circle cx="242" cy="115" r="2.1" fill="currentColor"/>
+      <circle cx="228" cy="148" r="1.7" fill="currentColor"/>
+      <circle cx="272" cy="154" r="1.6" fill="currentColor"/>
+      <polyline points="515,72 548,108 584,84 622,118 656,82" opacity="0.45"/>
+      <circle cx="515" cy="72" r="2" fill="currentColor"/>
+      <circle cx="548" cy="108" r="1.7" fill="currentColor"/>
+      <circle cx="584" cy="84" r="2.2" fill="currentColor"/>
+      <circle cx="622" cy="118" r="1.8" fill="currentColor"/>
+      <circle cx="656" cy="82" r="2" fill="currentColor"/>
+      <circle cx="135" cy="58" r="1.4" fill="currentColor" opacity="0.7"/>
+      <circle cx="178" cy="195" r="1.3" fill="currentColor" opacity="0.5"/>
+      <circle cx="695" cy="168" r="1.5" fill="currentColor" opacity="0.6"/>
+      <circle cx="468" cy="142" r="1.2" fill="currentColor" opacity="0.55"/>
+    </g>
+  </svg>
+</div>
+
+<main>
+<div class="top">
+  <h1 data-t="title"></h1>
+  <div class="lang">
+    <button type="button" data-l="en">EN</button>
+    <button type="button" data-l="uk">UA</button>
+  </div>
+</div>
+<p class="lead" data-t="lead"></p>
+
+<div class="dial" id="dial">
+  <div class="core" id="core"></div>
+  <div class="mid">
+    <div id="chord">C♯m</div>
+  </div>
+</div>
+
+<div class="seg-modes" id="modes"></div>
+<button type="button" id="go"></button>
+<p class="hint" data-t="hint"></p>
+<div id="statusMsg" role="status" aria-live="polite"></div>
+
+<div class="controls-open">
+  <h2 data-t="layers"></h2>
+  <div id="layers"></div>
+  <div class="trl" data-t="tr"></div>
+  <div class="seg" id="trs"></div>
+</div>
+
+<div id="horizonMount"></div>
+
+<section class="story"><p id="story"></p></section>
+<section class="about-seo" aria-label="About Aurora Pad"><p id="aboutSeo"></p></section>
+<section class="free">
+  <h2 data-t="free"></h2>
+  <p id="freeText"></p>
+  <div class="jar-box">
+    <div class="qr-wrap" id="qrMount" aria-label="QR code — На розвиток"></div>
+    <div class="card-row">
+      <span id="cardLbl"></span>
+      <span class="card-num">4874 1000 3580 0385</span>
+      <button type="button" class="copy-btn" id="copyCard"></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const NN = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const MODES = {
+  maj:[0,2,4,5,7,9,11],
+  min:[0,2,3,5,7,8,10],
+  dor:[0,2,3,5,7,9,10],
+  lyd:[0,2,4,6,7,9,11],
+  mix:[0,2,4,5,7,9,10],
+  pen:[0,2,4,7,9]
+};
+const BOTTOM_MODES = ['dor','lyd','mix','pen'];
+const MN = {maj:'мажор',min:'мінор',dor:'дорійський',lyd:'лідійський',mix:'міксолідійський',pen:'пентатоніка'};
+const EVO_BASE = 24;
+
+const PAD_CFG = {
+  detuneCents: 9.8,
+  subStack: 0.35,
+  chorus: 0.5,
+  cutoffHz: 860,
+  resonance: 2.2,
+  warmth: 0.2,
+  attack: 2.2,
+  decay: 4.2,
+  sustain: 0.78,
+  release: 4.5,
+  lfoRate: 0.022,
+  lfoDepth: 0.32,
+  width: 1.0
+};
+
+/* Значення повзунків та базові коефіцієнти підсилення за скріншотом:
+   Ground Core: 50, Aurora Pad: 36, Arp Shards: 46, Distant Voice: 42, Stars: 40, Polar Breeze: 22, Space: 62 */
+const REF = {
+  sub:[0.66, 50],
+  warm:[0.11 * (36 / 44), 36],
+  glass:[0.58 * (46 / 46), 46],
+  comet:[0.13 * (42 / 42), 42],
+  stars:[0.48 * (40 / 40), 40],
+  air:[0.035 * (22 / 28), 22],
+  space:[0.62, 62]
+};
+
+const MELODIC_KEYS = ['warm','glass','comet'];
+const HALF_KEYS = ['sub','stars'];
+
+const S = {
+  tr:'soft',
+  majKey:4,
+  isMin:true,
+  key:1,
+  mode:'min',
+  baseSpace:0.62,
+  space:0.62,
+  horizon:1.0,
+  color:'base',
+  vol:Object.fromEntries(Object.entries(REF).map(([k,[g]])=>[k,g]))
+};
+
+const $ = s => document.querySelector(s);
+const UPD = [];
+const JAR_URL = 'https://send.monobank.ua/jar/5ghiM5J4jj';
+const CARD_NUM = '4874100035800385';
+
+const T = {
+  en:{
+    title:'Aurora <span class="w2">Pad</span>',
+    lead:'Choose a major or minor key: a grounded low-mid core with deep lake-ice rumbles and a 3-voice synth pad breathe across sus2, sus4 and 7th colors while a distant voice call, sparse arp shards, star chimes and ice dust drift through polar twilight.',
+    play:'Glow',stop:'Fade',
+    hint:'Curtains of sound rise and dissolve gently over several seconds.',
+    layers:'Aurora Voices',
+    sub:'Ground Core',warm:'Aurora Pad',glass:'Arp Shards',comet:'Distant Voice',stars:'Stars',air:'Polar Breeze',space:'Space',
+    horizon:'Horizon',
+    tr:'Sky Shift',tr_off:'Direct',tr_soft:'Aurora',tr_epic:'Polar Arc',
+    maj:'Major',min:'Minor',dor:'Dorian',lyd:'Lydian',mix:'Mixolydian',pen:'Pentatonic',
+    free:'Clear Polar Sky.',
+    freeText:'If this polar night backdrop supports your music — support development via <a href="https://send.monobank.ua/jar/5ghiM5J4jj" target="_blank" rel="noopener">Monobank Jar</a>.',
+    cardLbl:'Jar card:',
+    copy:'Copy',
+    copied:'Copied',
+    story:'<a href="https://andriitab.github.io/personal/">Andrii Taborov</a> shaped this instrument to evoke quiet northern twilights and shifting curtains of light during live playing: an open, breathable harmonic veil with room for acoustic guitar and piano.',
+    aboutSeo:'<strong>Aurora Pad</strong> generates a continuous northern ambient backdrop in real time in your browser using Web Audio API. Select major or minor keys and modes (Dorian, Lydian, Mixolydian, Pentatonic), balance individual layers and reverb space, and shape the sky with the Horizon control.',
+    audioErr:'Unable to initialize Web Audio in this browser.'
+  },
+  uk:{
+    title:'Аврора <span class="w2">пад</span>',
+    lead:'Оберіть мажорну чи мінорну тональність: нижнє ядро з глибоким тріском озерного льоду й триголосий синт-пед дихають крізь sus2, sus4 і септ-барви, поки в полярних сутінках відгукуються далекий поклик голосу, рідкі арпеджіо, зоряні дзвоники та крижаний пил.',
+    play:'Світити',stop:'Згаснути',
+    hint:'Завіси звуку плавно здіймаються і тануть у просторі кілька секунд.',
+    layers:'Шари аврори',
+    sub:'Нижнє ядро',warm:'Аврора-пед',glass:'Уривки арп',comet:'Далекий голос',stars:'Зірки',air:'Полярний вітер',space:'Простір',
+    horizon:'Горизонт',
+    tr:'Зміна неба',tr_off:'Прямо',tr_soft:'Аврора',tr_epic:'Полярна дуга',
+    maj:'Мажор',min:'Мінор',dor:'Дорійський',lyd:'Лідійський',mix:'Міксолідійський',pen:'Пентатоніка',
+    free:'Чисте полярне небо.',
+    freeText:'Якщо цей фон північних сутінок допомагає вашій музиці — підтримайте розвиток на <a href="https://send.monobank.ua/jar/5ghiM5J4jj" target="_blank" rel="noopener">Банку «На розвиток»</a>.',
+    cardLbl:'Картка Банки:',
+    copy:'Копіювати',
+    copied:'Скопійовано',
+    story:'<a href="https://andriitab.github.io/personal/">Андрій Таборов</a> створив цей інструмент, щоб передати тишу північних сутінок і повільний рух світла під час живої гри: відкрите гармонійне мереживо, у якому вільно дихають акустична гітара й фортепіано.',
+    aboutSeo:'<strong>Aurora Pad</strong> генерує безперервний північний амбієнтний фон у браузері в реальному часі на базі Web Audio API. Підтримує вибір мажорних і мінорних тональностей, ладів (дорійський, лідійський, міксолідійський, пентатоніка), тонке налаштування шарів і простору та регулятор «Горизонт».',
+    audioErr:'Не вдалося ініціалізувати Web Audio у цьому браузері.'
+  }
+};
+
+let lang = 'en';
+try{lang = localStorage.getItem('lang') || 'en';}catch(e){}
+if(!T[lang]) lang = 'en';
+try{const q = localStorage.getItem('tr'); if(['off','soft','epic'].includes(q)) S.tr = q;}catch(e){}
+
+let H = 212;
+const MS = {maj:1,lyd:.85,mix:.75,pen:.65,dor:.35,min:0};
+const PAL = [212,198,228,246,204,190,236,216,254,194,222,240];
+
+function setHue(){
+  const idx = ((S.key * 7) % 12);
+  const g = PAL[idx];
+  H += ((g - H) % 360 + 540) % 360 - 180;
+  const r = document.documentElement.style;
+  r.setProperty('--h',H);
+  r.setProperty('--m',MS[S.mode]);
+}
+
+function setStatus(msg){
+  const el = $('#statusMsg');
+  if(el) el.textContent = msg || '';
+}
+
+function apply(){
+  const D = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{
+    if(!e.closest('#modes')) e.innerHTML = D[e.dataset.t];
+  });
+  updateModeHints();
+  $('#story').innerHTML = D.story;
+  $('#aboutSeo').innerHTML = D.aboutSeo;
+  $('#freeText').innerHTML = D.freeText;
+  $('#go').textContent = running ? D.stop : D.play;
+  $('#cardLbl').textContent = D.cardLbl;
+  if(!$('#copyCard').dataset.done) $('#copyCard').textContent = D.copy;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l === lang));
+  UPD.forEach(f=>f());
+}
+
+function buildQrSvg(text){
+  const size = 25,M = Array.from({length:size},()=>Array(size).fill(null));
+  const res = Array.from({length:size},()=>Array(size).fill(false));
+  function finder(r0,c0){
+    for(let r = -1; r <= 7; r++){
+      for(let c = -1; c <= 7; c++){
+        const rr = r0 + r,cc = c0 + c;
+        if(rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+        const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+        const border = r === 0 || r === 6 || c === 0 || c === 6;
+        const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+        M[rr][cc] = inBox && (border || inner);
+        res[rr][cc] = true;
+      }
+    }
+  }
+  finder(0,0);finder(0,size - 7);finder(size - 7,0);
+  for(let i = 8; i < size - 8; i++){
+    M[6][i] = i % 2 === 0; res[6][i] = true;
+    M[i][6] = i % 2 === 0; res[i][6] = true;
+  }
+  for(let r = 16; r <= 20; r++){
+    for(let c = 16; c <= 20; c++){
+      const dr = Math.abs(r - 18),dc = Math.abs(c - 18);
+      M[r][c] = dr === 2 || dc === 2 || (dr === 0 && dc === 0);
+      res[r][c] = true;
+    }
+  }
+  M[size - 8][8] = true; res[size - 8][8] = true;
+  for(let i = 0; i < 9; i++){if(i !== 6){res[8][i] = true; res[i][8] = true;}}
+  for(let i = 0; i < 8; i++){res[8][size - 1 - i] = true; res[size - 1 - i][8] = true;}
+
+  const bytes = new TextEncoder().encode(text),bits = [];
+  const pushBits = (v,n)=>{for(let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1);};
+  pushBits(4,4);pushBits(bytes.length,8);
+  for(const b of bytes) pushBits(b,8);
+  while(bits.length < 352 && bits.length % 8 !== 0) bits.push(0);
+  const padBytes = [0xEC,0x11]; let pi = 0;
+  while(bits.length < 352){pushBits(padBytes[pi % 2],8); pi++;}
+
+  const gfExp = new Uint8Array(512),gfLog = new Uint8Array(256); let x = 1;
+  for(let i = 0; i < 255; i++){gfExp[i] = x; gfLog[x] = i; x <<= 1; if(x & 0x100) x ^= 0x11D;}
+  for(let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+  const gfMul = (a,b)=>(a && b) ? gfExp[(gfLog[a] + gfLog[b]) % 255] : 0;
+
+  function rsEncode(data,ecLen){
+    let poly = [1];
+    for(let i = 0; i < ecLen; i++){
+      const next = new Array(poly.length + 1).fill(0),f = gfExp[i];
+      for(let j = 0; j < poly.length; j++){next[j] ^= poly[j]; next[j + 1] ^= gfMul(poly[j],f);}
+      poly = next;
+    }
+    const msg = data.concat(new Array(ecLen).fill(0));
+    for(let i = 0; i < data.length; i++){
+      const coef = msg[i];
+      if(coef !== 0) for(let j = 0; j < poly.length; j++) msg[i + j] ^= gfMul(poly[j],coef);
+    }
+    return msg.slice(data.length);
+  }
+  const dBytes = [];
+  for(let i = 0; i < 352; i += 8){let v = 0; for(let j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; dBytes.push(v);}
+  const ecBytes = rsEncode(dBytes,10),stream = [];
+  for(const b of dBytes) for(let j = 7; j >= 0; j--) stream.push((b >> j) & 1);
+  for(const b of ecBytes) for(let j = 7; j >= 0; j--) stream.push((b >> j) & 1);
+
+  let idx = 0,up = true;
+  for(let c = size - 1; c > 0; c -= 2){
+    if(c === 6) c--;
+    for(let k = 0; k < size; k++){
+      const r = up ? (size - 1 - k) : k;
+      for(let dc = 0; dc < 2; dc++){
+        const cc = c - dc;
+        if(!res[r][cc]){
+          const bit = stream[idx++] || 0;
+          const mask = ((r + cc) % 2 === 0) ? 1 : 0;
+          M[r][cc] = (bit ^ mask) === 1;
+        }
+      }
+    }
+    up = !up;
+  }
+  const fmtBits = [1,1,1,0,1,1,1,1,1,0,0,0,1,0,0];
+  const p1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+  const p2 = [[24,8],[23,8],[22,8],[21,8],[20,8],[19,8],[18,8],[8,17],[8,18],[8,19],[8,20],[8,21],[8,22],[8,23],[8,24]];
+  for(let i = 0; i < 15; i++){
+    const v = fmtBits[i] === 1;
+    M[p1[i][0]][p1[i][1]] = v;
+    M[p2[i][0]][p2[i][1]] = v;
+  }
+
+  let rects = '';
+  for(let r = 0; r < size; r++) for(let c = 0; c < size; c++) if(M[r][c]) rects += `<rect x="${c}" y="${r}" width="1" height="1"/>`;
+  return `<svg viewBox="-1 -1 ${size + 2} ${size + 2}" shape-rendering="crispEdges" role="img" aria-label="QR code">${rects}</svg>`;
+}
+
+/* ====== ЗВУКОВИЙ РУШІЙ AURORA PAD ====== */
+let ctx,bus,rvBus,mst,wet,dry,comp,gS,gM,airFilt,warmFilt,padChWetNode,nzBuf,satCurve,tk,closeTm,running = false;
+let L = {},active = [],warmVoices = [],W = {},ev = {},up = {},morphTimers = new Set();
+let warmBusyUntil = 0,cometBusyUntil = 0,glassBusyUntil = 0,starsBusyUntil = 0,nextColorAt = 0,nextWarmAt = 0;
+let nextIceCrackAt = 0,nextRadioAt = 0,nextIceDustAt = 0;
+let stopPrevVoice = null,isMorphing = false;
+const snd = {key:1,mode:'min'};
+
+const rnd = (a,b) => a + Math.random() * (b - a);
+const mf = m => 440 * 2 ** ((m - 69) / 12);
+const curModeArr = () => MODES[S.mode] || MODES.maj;
+const curModeLen = () => curModeArr().length;
+const off = i => {
+  const arr = curModeArr(),len = arr.length;
+  return arr[((i % len) + len) % len] + 12 * Math.floor(i / len);
+};
+const bm = () => 36 + S.key - (S.key > 6 ? 12 : 0);
+const tn = () => S.key + 12 * Math.round((60 - S.key) / 12);
+
+const COLORS = {
+  maj:['base','sus2','sus4','maj7'],
+  min:['base','sus2','sus4','m7'],
+  dor:['base','sus2','sus4','dor6','m7'],
+  lyd:['base','sus2','lyd4','maj7'],
+  mix:['base','sus2','sus4','m7'],
+  pen:['base','sus2','sus4','pen6']
+};
+
+function clearMorphTimers(){
+  morphTimers.forEach(id=>clearTimeout(id));
+  morphTimers.clear();
+  isMorphing = false;
+}
+
+function scheduleMorph(fn,ms){
+  const id = setTimeout(()=>{
+    morphTimers.delete(id);
+    if(running && ctx) fn();
+  },ms);
+  morphTimers.add(id);
+  return id;
+}
+
+function getNoise(){
+  if(!nzBuf || nzBuf.sampleRate !== ctx.sampleRate){
+    const len = ctx.sampleRate * 4;
+    nzBuf = ctx.createBuffer(1,len,ctx.sampleRate);
+    const d = nzBuf.getChannelData(0);
+    for(let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  }
+  return nzBuf;
+}
+
+function getTapeCurve(){
+  if(!satCurve){
+    const n = 512;
+    satCurve = new Float32Array(n);
+    for(let i = 0; i < n; i++){
+      const x = i * 2 / (n - 1) - 1;
+      satCurve[i] = Math.tanh(x * 1.9) / Math.tanh(1.9);
+    }
+  }
+  return satCurve;
+}
+
+function mkDriveCurve(amt){
+  const n = 256,curve = new Float32Array(n),k = 1 + amt * 7;
+  for(let i = 0; i < n; i++){
+    const x = i * 2 / (n - 1) - 1;
+    curve[i] = Math.tanh(k * x) / Math.tanh(k);
+  }
+  return curve;
+}
+
+function wave(fn,n){
+  const re = new Float32Array(n + 1),im = new Float32Array(n + 1);
+  for(let k = 1; k <= n; k++) im[k] = fn(k);
+  return ctx.createPeriodicWave(re,im);
+}
+
+const vow = F => k => {
+  const f = k * 330;
+  let a = .035;
+  for(const [c,g] of F) a += g * Math.exp(-(((f - c) / 210) ** 2));
+  return a / k ** .52;
+};
+
+function ir(sec){
+  const sr = ctx.sampleRate,n = sr * sec | 0,b = ctx.createBuffer(2,n,sr);
+  for(let c = 0; c < 2; c++){
+    const d = b.getChannelData(c);
+    let p = 0;
+    for(let i = 0; i < n; i++){
+      const t = i / n,a = .34 + .62 * t;
+      p = p * a + (Math.random() * 2 - 1) * (1 - a);
+      d[i] = p * Math.exp(-2.65 * t) * Math.min(1,i / (sr * .03));
+    }
+  }
+  return b;
+}
+
+function allowedMidi(){
+  const b = bm(),len = curModeLen(),r = [];
+  const addDeg = deg => {
+    const semi = off(deg);
+    [12,24,36].forEach(o=>{
+      const m = b + semi + o;
+      if(m >= 50 && m <= 93) r.push(m);
+    });
+  };
+  addDeg(0);
+  addDeg(len === 5 ? 3 : 4);
+  if(S.color === 'sus2') addDeg(1);
+  else if(S.color === 'sus4' || S.color === 'lyd4') addDeg(len === 5 ? 2 : 3);
+  else if(S.color === 'maj7' || S.color === 'm7') addDeg(len === 5 ? 4 : 6);
+  else if(S.color === 'dor6' || S.color === 'pen6') addDeg(len === 5 ? 4 : 5);
+  else addDeg(2);
+  return [...new Set(r)].sort((a,b)=>a - b);
+}
+
+function effectiveLayerGain(k){
+  const base = S.vol[k] || 0;
+  if(MELODIC_KEYS.includes(k)) return base * S.horizon;
+  if(HALF_KEYS.includes(k)) return base * (0.5 + 0.5 * S.horizon);
+  return base;
+}
+
+function syncHorizonAndSpace(mult){
+  const t = ctx ? ctx.currentTime : 0;
+  [...MELODIC_KEYS,...HALF_KEYS].forEach(k=>{
+    if(running && L[k]){
+      L[k].o.gain.setTargetAtTime(effectiveLayerGain(k),t,mult || .12);
+    }
+  });
+  const extraSpace = (1 - S.horizon) * 0.22;
+  S.space = Math.min(1,Math.max(0,S.baseSpace + extraSpace));
+  if(running) setSpace(mult || .12);
+  UPD.forEach(f=>f());
+}
+
+function coreChordMidi(){
+  const b = bm() + 24,len = curModeLen();
+  const degs = [0,len === 5 ? 3 : 4];
+  if(S.color === 'sus2') degs.push(1);
+  else if(S.color === 'sus4' || S.color === 'lyd4') degs.push(len === 5 ? 2 : 3);
+  else if(S.color === 'maj7' || S.color === 'm7') degs.push(len === 5 ? 4 : 6);
+  else if(S.color === 'dor6' || S.color === 'pen6') degs.push(len === 5 ? 4 : 5);
+  else degs.push(len);
+
+  return degs.map((d,idx)=>{
+    let m = b + off(d);
+    if(idx === 0){
+      while(m < 48) m += 12;
+      while(m > 59) m -= 12;
+    }else{
+      while(m < 57) m += 12;
+      while(m > 71) m -= 12;
+    }
+    return m;
+  });
+}
+
+function spawnTapeCore(fade){
+  const t0 = ctx.currentTime,notes = coreChordMidi();
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(.40,t0 + Math.min(fade,3.2));
+
+  const hp = ctx.createBiquadFilter();hp.type = 'highpass';hp.frequency.value = 115;hp.Q.value = .6;
+  const body = ctx.createBiquadFilter();body.type = 'peaking';body.frequency.value = 260;body.Q.value = .9;body.gain.value = 3.2;
+  const presence = ctx.createBiquadFilter();presence.type = 'peaking';presence.frequency.value = 920;presence.Q.value = 1.2;presence.gain.value = 2.4;
+  const lp = ctx.createBiquadFilter();lp.type = 'lowpass';lp.frequency.value = 1750;lp.Q.value = .75;
+
+  const shaper = ctx.createWaveShaper();
+  shaper.curve = getTapeCurve();
+  shaper.oversample = '2x';
+
+  const postLp = ctx.createBiquadFilter();postLp.type = 'lowpass';postLp.frequency.value = 2100;postLp.Q.value = .65;
+
+  hp.connect(body);body.connect(presence);presence.connect(lp);lp.connect(shaper);shaper.connect(postLp);postLp.connect(g);g.connect(L.sub.br);
+
+  const wow = ctx.createGain();wow.gain.value = 6.5;
+  const wowO = ctx.createOscillator();wowO.frequency.value = .34;wowO.connect(wow);wowO.start(t0);
+
+  const oscs = [wowO];
+  notes.forEach((m,nIdx)=>{
+    const fr = mf(m);
+    const dets = nIdx === 0 ? [-4,4] : [-6,6];
+    dets.forEach((d,idx)=>{
+      const w = ctx.createGain();
+      w.gain.value = nIdx === 0 ? .36 : (idx === 0 ? .26 : .22);
+      w.connect(hp);
+      const o = ctx.createOscillator();
+      o.type = idx === 0 ? 'triangle' : 'sawtooth';
+      o.frequency.value = fr;
+      o.detune.value = d;
+      wow.connect(o.detune);
+      o.start(t0);
+      oscs.push(o);
+    });
+  });
+
+  let released = false;
+  return {
+    k:'sub',
+    rel(r){
+      if(released) return;
+      released = true;
+      const c = ctx ? ctx.currentTime : 0;
+      const relDur = Math.max(.4,r || 2.8);
+      try{
+        g.gain.cancelScheduledValues(c);
+        g.gain.setValueAtTime(g.gain.value,c);
+        g.gain.linearRampToValueAtTime(0,c + relDur);
+      }catch(e){}
+      oscs.forEach(o=>{try{o.stop(c + relDur + .1);}catch(e){}});
+      oscs[1].onended = ()=>{try{g.disconnect();postLp.disconnect();shaper.disconnect();}catch(e){}};
+    }
+  };
+}
+
+function triggerLakeIceCrack(){
+  if(!ctx || !L.sub) return;
+  const t0 = ctx.currentTime + .04;
+  const pan = ctx.createStereoPanner();
+  pan.pan.value = rnd(-.62,.62);
+  pan.connect(L.sub.br);
+
+  const chirpOsc = ctx.createOscillator();
+  const chirpFilt = ctx.createBiquadFilter();
+  const chirpGain = ctx.createGain();
+  const startF = rnd(680,1180);
+  const endF = rnd(92,145);
+  const chirpDur = rnd(.28,.48);
+
+  chirpOsc.type = 'sine';
+  chirpOsc.frequency.setValueAtTime(startF,t0);
+  chirpOsc.frequency.exponentialRampToValueAtTime(endF,t0 + chirpDur);
+
+  chirpFilt.type = 'lowpass';
+  chirpFilt.frequency.setValueAtTime(920,t0);
+  chirpFilt.frequency.exponentialRampToValueAtTime(240,t0 + chirpDur);
+  chirpFilt.Q.value = 1.6;
+
+  chirpGain.gain.setValueAtTime(0,t0);
+  chirpGain.gain.linearRampToValueAtTime(.052,t0 + .018);
+  chirpGain.gain.exponentialRampToValueAtTime(.0005,t0 + chirpDur + .08);
+
+  chirpOsc.connect(chirpFilt);
+  chirpFilt.connect(chirpGain);
+  chirpGain.connect(pan);
+  chirpOsc.start(t0);
+  chirpOsc.stop(t0 + chirpDur + .12);
+
+  const thudT = t0 + chirpDur * .55;
+  const thudOsc = ctx.createOscillator();
+  const thudGain = ctx.createGain();
+  thudOsc.type = 'triangle';
+  thudOsc.frequency.setValueAtTime(rnd(115,155),thudT);
+  thudOsc.frequency.exponentialRampToValueAtTime(rnd(46,64),thudT + .42);
+
+  thudGain.gain.setValueAtTime(0,thudT);
+  thudGain.gain.linearRampToValueAtTime(.095,thudT + .025);
+  thudGain.gain.exponentialRampToValueAtTime(.0005,thudT + .55);
+
+  thudOsc.connect(thudGain);
+  thudGain.connect(pan);
+  thudOsc.start(thudT);
+  thudOsc.stop(thudT + .6);
+
+  if(Math.random() < 0.45){
+    const eT = thudT + rnd(.35,.72);
+    const eOsc = ctx.createOscillator();
+    const eGain = ctx.createGain();
+    eOsc.type = 'sine';
+    eOsc.frequency.setValueAtTime(rnd(420,650),eT);
+    eOsc.frequency.exponentialRampToValueAtTime(85,eT + .24);
+    eGain.gain.setValueAtTime(0,eT);
+    eGain.gain.linearRampToValueAtTime(.026,eT + .012);
+    eGain.gain.exponentialRampToValueAtTime(.0004,eT + .3);
+    eOsc.connect(eGain);
+    eGain.connect(pan);
+    eOsc.start(eT);
+    eOsc.stop(eT + .34);
+  }
+
+  thudOsc.onended = ()=>{try{pan.disconnect();}catch(e){}};
+}
+
+function triggerPolarRadioSweep(){
+  if(!ctx || !L.sub) return;
+  const t0 = ctx.currentTime + .05;
+  const pan = ctx.createStereoPanner();
+  pan.pan.value = rnd(-.72,.72);
+  pan.connect(L.sub.br);
+
+  const bp = ctx.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.value = rnd(1100,1950);
+  bp.Q.value = 5.5;
+  bp.connect(pan);
+
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = 'sine';
+
+  if(Math.random() < 0.55){
+    const f = rnd(1050,1780);
+    const dur = rnd(.09,.22);
+    osc.frequency.setValueAtTime(f,t0);
+    g.gain.setValueAtTime(0,t0);
+    g.gain.linearRampToValueAtTime(.014,t0 + .012);
+    g.gain.setValueAtTime(.012,t0 + dur * .7);
+    g.gain.exponentialRampToValueAtTime(.0002,t0 + dur + .05);
+    osc.connect(g);
+    g.connect(bp);
+    osc.start(t0);
+    osc.stop(t0 + dur + .08);
+
+    if(Math.random() < 0.5){
+      const t2 = t0 + dur + rnd(.14,.26);
+      const osc2 = ctx.createOscillator();
+      const g2 = ctx.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(f,t2);
+      g2.gain.setValueAtTime(0,t2);
+      g2.gain.linearRampToValueAtTime(.011,t2 + .01);
+      g2.gain.exponentialRampToValueAtTime(.0002,t2 + dur * .85);
+      osc2.connect(g2);
+      g2.connect(bp);
+      osc2.start(t2);
+      osc2.stop(t2 + dur);
+    }
+  }else{
+    const f1 = rnd(950,2100);
+    const f2 = rnd(950,2100);
+    const dur = rnd(.55,1.15);
+    osc.frequency.setValueAtTime(f1,t0);
+    osc.frequency.exponentialRampToValueAtTime(f2,t0 + dur);
+    g.gain.setValueAtTime(0,t0);
+    g.gain.linearRampToValueAtTime(.013,t0 + dur * .35);
+    g.gain.exponentialRampToValueAtTime(.0002,t0 + dur);
+    osc.connect(g);
+    g.connect(bp);
+    osc.start(t0);
+    osc.stop(t0 + dur + .06);
+  }
+
+  osc.onended = ()=>{try{bp.disconnect();pan.disconnect();}catch(e){}};
+}
+
+function spawnWarmPadVoice(m,at,holdSec){
+  const t = ctx.currentTime,f = mf(m),low = m < 58;
+  const env = ctx.createGain(),pn = ctx.createStereoPanner();
+  const pk = (low ? .23 : .17) * .38;
+  const att = at || PAD_CFG.attack;
+  const dec = PAD_CFG.decay;
+  const sus = PAD_CFG.sustain;
+  const rel = PAD_CFG.release;
+
+  env.gain.setValueAtTime(0,t);
+  env.gain.linearRampToValueAtTime(pk,t + att);
+  env.gain.linearRampToValueAtTime(pk * sus,t + att + dec);
+
+  const basePan = Math.max(-1,Math.min(1,low ? (rnd(-.25,.25) * PAD_CFG.width) : (rnd(-.78,.78) * PAD_CFG.width)));
+  pn.pan.value = basePan;
+  env.connect(pn);
+  pn.connect(warmFilt);
+
+  const ratios = [-1.15,0,1.15];
+  const sawOscs = ratios.map((r,idx)=>{
+    const o = ctx.createOscillator(),g = ctx.createGain();
+    o.type = 'sawtooth';
+    o.frequency.value = f;
+    o.detune.value = r * PAD_CFG.detuneCents;
+    g.gain.value = idx === 1 ? .56 : .43;
+    o.connect(g);
+    g.connect(env);
+    o.start(t);
+    return {o,r};
+  });
+
+  const subSaw = ctx.createOscillator(),subGain = ctx.createGain();
+  subSaw.type = 'sawtooth';
+  subSaw.frequency.value = f * .5;
+  subGain.gain.value = PAD_CFG.subStack * .52;
+  subSaw.connect(subGain);
+  subGain.connect(env);
+  subSaw.start(t);
+
+  const allOscs = [...sawOscs.map(x=>x.o),subSaw];
+  let released = false;
+
+  const swellDetune = (peakCents,riseSec,fallSec,panSwing) => {
+    if(released || !ctx) return;
+    const now = ctx.currentTime;
+    sawOscs.forEach(({o,r})=>{
+      if(r === 0) return;
+      const baseD = r * PAD_CFG.detuneCents;
+      const targetD = r * peakCents;
+      try{
+        o.detune.cancelScheduledValues(now);
+        o.detune.setValueAtTime(o.detune.value,now);
+        o.detune.linearRampToValueAtTime(targetD,now + riseSec);
+        o.detune.linearRampToValueAtTime(baseD,now + riseSec + fallSec);
+      }catch(e){}
+    });
+    const targetPan = Math.max(-0.96,Math.min(0.96,basePan + panSwing));
+    try{
+      pn.pan.cancelScheduledValues(now);
+      pn.pan.setValueAtTime(pn.pan.value,now);
+      pn.pan.linearRampToValueAtTime(targetPan,now + riseSec * 0.85);
+      pn.pan.linearRampToValueAtTime(basePan,now + riseSec + fallSec);
+    }catch(e){}
+  };
+
+  const relFn = (customRel) => {
+    if(released) return;
+    released = true;
+    const relDur = customRel || rel;
+    const c = ctx ? ctx.currentTime : 0;
+    try{
+      env.gain.cancelScheduledValues(c);
+      env.gain.setValueAtTime(env.gain.value,c);
+      env.gain.linearRampToValueAtTime(0,c + relDur);
+    }catch(e){}
+    allOscs.forEach(o=>{try{o.stop(c + relDur + .08);}catch(x){}});
+    allOscs[0].onended = ()=>{try{env.disconnect();pn.disconnect();subGain.disconnect();}catch(x){}};
+  };
+
+  if(holdSec){
+    const autoRelId = setTimeout(()=>{
+      morphTimers.delete(autoRelId);
+      relFn(rel);
+      warmVoices = warmVoices.filter(v=>v.rel !== relFn);
+    },(att + holdSec) * 1000);
+    morphTimers.add(autoRelId);
+  }
+
+  return {m,rel:relFn,swellDetune};
+}
+
+function triggerAuroraDetuneSwell(){
+  if(!warmVoices.length || !ctx) return;
+  const now = ctx.currentTime;
+  const rise = rnd(2.6,3.8);
+  const fall = rnd(3.4,5.0);
+  const peakDetune = rnd(22,35);
+  const dir = Math.random() < 0.5 ? 1 : -1;
+
+  warmVoices.forEach((v,idx)=>{
+    const swing = dir * (idx % 2 === 0 ? 0.52 : -0.42);
+    v.swellDetune(peakDetune,rise,fall,swing);
+  });
+
+  if(warmFilt){
+    const baseCut = PAD_CFG.cutoffHz;
+    try{
+      warmFilt.frequency.cancelScheduledValues(now);
+      warmFilt.frequency.setValueAtTime(warmFilt.frequency.value,now);
+      warmFilt.frequency.linearRampToValueAtTime(baseCut * 1.55,now + rise);
+      warmFilt.frequency.linearRampToValueAtTime(baseCut,now + rise + fall);
+    }catch(e){}
+  }
+
+  if(padChWetNode){
+    const baseWet = PAD_CFG.chorus * .55;
+    try{
+      padChWetNode.gain.cancelScheduledValues(now);
+      padChWetNode.gain.setValueAtTime(padChWetNode.gain.value,now);
+      padChWetNode.gain.linearRampToValueAtTime(Math.min(.65,baseWet * 1.75),now + rise);
+      padChWetNode.gain.linearRampToValueAtTime(baseWet,now + rise + fall);
+    }catch(e){}
+  }
+}
+
+function triggerWarmChord(fade){
+  warmVoices.forEach(v=>v.rel(fade || 3.8));
+  warmVoices = [];
+
+  const b = bm() + 24,len = curModeLen();
+  const idx3 = 2;
+  const idx5 = len === 5 ? 3 : 4;
+  const notes = [b + off(idx5),b + 12,b + 12 + off(idx3)];
+  if(S.color === 'sus2') notes[2] = b + 12 + off(1);
+  else if(S.color === 'sus4' || S.color === 'lyd4') notes[2] = b + 12 + off(len === 5 ? 2 : 3);
+  else if(S.color === 'maj7' || S.color === 'm7') notes.push(b + off(len === 5 ? 4 : 6));
+
+  const uniq = [...new Set(notes)].slice(0,4);
+  const hold = Math.max(7,EVO_BASE * .65);
+  warmBusyUntil = ctx.currentTime + hold;
+  uniq.forEach(m=>{
+    warmVoices.push(spawnWarmPadVoice(m,fade || 2.4,hold));
+  });
+}
+
+function triggerDistantVoice(){
+  if(stopPrevVoice){
+    try{stopPrevVoice();}catch(e){}
+    stopPrevVoice = null;
+  }
+
+  const len = curModeLen();
+  const degPool = Array.from({length:len + 1},(_,i)=>i);
+  const firstDeg = degPool[Math.random() * degPool.length | 0];
+  const cnt = Math.random() < 0.45 ? 1 : 2;
+  const ds = [firstDeg];
+
+  if(cnt === 2){
+    const firstSemi = off(firstDeg);
+    const closeCandidates = [];
+    for(let d = -2; d <= len + 2; d++){
+      if(d === firstDeg) continue;
+      if(Math.abs(off(d) - firstSemi) <= 2) closeCandidates.push(d);
+    }
+    if(closeCandidates.length){
+      ds.push(closeCandidates[Math.random() * closeCandidates.length | 0]);
+    }
+  }
+
+  const ms = ds.map(d=>tn() + off(d));
+  const du = ds.map(()=>rnd(1.3,2.2));
+  const totalPhraseDur = du.reduce((a,b)=>a + b,0);
+  const releaseTail = 1.5;
+  const life = totalPhraseDur + releaseTail + 1.2;
+  const T = ctx.currentTime + .08;
+  cometBusyUntil = Math.max(cometBusyUntil,T + life + 1.2);
+
+  const g = ctx.createGain(),pn = ctx.createStereoPanner();
+  const oa = ctx.createOscillator(),ob = ctx.createOscillator(),oAir = ctx.createOscillator();
+  const ga = ctx.createGain(),gb = ctx.createGain(),gAir = ctx.createGain();
+  const vb = ctx.createOscillator(),vg = ctx.createGain();
+
+  oa.setPeriodicWave(W.a);
+  ob.setPeriodicWave(W.o);
+  oAir.type = 'sine';
+  ga.gain.value = .46;
+  gb.gain.value = .36;
+  gAir.gain.value = .18;
+
+  const lastStartTime = T + (ds.length > 1 ? du[0] : 0);
+  const vibOnset = lastStartTime + 0.35;
+  const vibPeak = Math.min(T + totalPhraseDur,vibOnset + 0.85);
+  vb.frequency.value = 5.6;
+  vg.gain.setValueAtTime(0,T);
+  vg.gain.setValueAtTime(0,vibOnset);
+  vg.gain.linearRampToValueAtTime(14.5,vibPeak);
+  vg.gain.linearRampToValueAtTime(3.0,T + totalPhraseDur);
+  vb.connect(vg);
+  vg.connect(oa.detune);
+  vg.connect(ob.detune);
+  vg.connect(oAir.detune);
+
+  const f1 = mf(ms[0]);
+  const scoopF = mf(ms[0] - 0.5);
+
+  oa.frequency.setValueAtTime(scoopF,T);
+  ob.frequency.setValueAtTime(scoopF,T);
+  oAir.frequency.setValueAtTime(scoopF * 2,T);
+
+  oa.frequency.setTargetAtTime(f1,T + 0.04,.22);
+  ob.frequency.setTargetAtTime(f1,T + 0.04,.22);
+  oAir.frequency.setTargetAtTime(f1 * 2,T + 0.04,.22);
+
+  if(ms.length > 1){
+    const f2 = mf(ms[1]);
+    oa.frequency.setTargetAtTime(f2,lastStartTime,.30);
+    ob.frequency.setTargetAtTime(f2,lastStartTime,.30);
+    oAir.frequency.setTargetAtTime(f2 * 2,lastStartTime,.30);
+  }
+
+  const breathSrc = ctx.createBufferSource();
+  breathSrc.buffer = getNoise();
+  breathSrc.loop = true;
+  const breathBp = ctx.createBiquadFilter();
+  breathBp.type = 'bandpass';
+  breathBp.frequency.value = 2350;
+  breathBp.Q.value = 2.6;
+  const breathGain = ctx.createGain();
+  breathGain.gain.setValueAtTime(0,T);
+  breathGain.gain.linearRampToValueAtTime(.017,T + .28);
+  breathGain.gain.setTargetAtTime(.01,T + .5,.65);
+  breathGain.gain.setTargetAtTime(0,T + totalPhraseDur,releaseTail * .85);
+  breathSrc.connect(breathBp);
+  breathBp.connect(breathGain);
+
+  const distHp = ctx.createBiquadFilter();distHp.type = 'highpass';distHp.frequency.value = 220;
+  const sopPresence = ctx.createBiquadFilter();sopPresence.type = 'peaking';sopPresence.frequency.value = 2250;sopPresence.Q.value = 1.3;sopPresence.gain.value = 3.0;
+  const distLp = ctx.createBiquadFilter();distLp.type = 'lowpass';distLp.frequency.value = 3600;distLp.Q.value = .5;
+
+  const pk = .21;
+  g.gain.setValueAtTime(0,T);
+  g.gain.linearRampToValueAtTime(pk * .65,T + .28);
+  g.gain.setTargetAtTime(pk,lastStartTime,.28);
+  g.gain.setTargetAtTime(0,T + totalPhraseDur,releaseTail);
+
+  oa.connect(ga);ga.connect(g);
+  ob.connect(gb);gb.connect(g);
+  oAir.connect(gAir);gAir.connect(g);
+  breathGain.connect(g);
+  g.connect(distHp);distHp.connect(sopPresence);sopPresence.connect(distLp);
+
+  pn.pan.value = rnd(-.44,.44);
+  distLp.connect(pn);
+  pn.connect(L.comet.br);
+
+  [oa,ob,oAir,vb,breathSrc].forEach(o=>{o.start(T);o.stop(T + life);});
+
+  const fnStop = () => {
+    const nowC = ctx ? ctx.currentTime : 0;
+    try{
+      g.gain.cancelScheduledValues(nowC);
+      g.gain.setValueAtTime(g.gain.value,nowC);
+      g.gain.linearRampToValueAtTime(0,nowC + .25);
+    }catch(e){}
+  };
+  fnStop._ref = fnStop;
+  stopPrevVoice = fnStop;
+
+  oa.onended = ()=>{
+    if(stopPrevVoice && stopPrevVoice._ref === fnStop) stopPrevVoice = null;
+    try{pn.disconnect();g.disconnect();}catch(e){}
+  };
+
+  scheduleMorph(()=>{
+    triggerAuroraDetuneSwell();
+  },Math.round(rnd(1400,2800)));
+}
+
+function triggerGlassArp(){
+  const t0 = ctx.currentTime;
+  const isChordFill = Math.random() < 0.48;
+  const panBase = rnd(-.68,.68);
+  let phraseEnd = t0;
+
+  if(isChordFill){
+    const len = curModeLen();
+    const b = bm() + 24;
+    const degs = len === 5 ? [0,2,3,5] : [0,2,4,6];
+    const asc = Math.random() < .75;
+    const seq = asc ? degs : [...degs].reverse();
+    let dt = 0;
+
+    seq.forEach((deg,i)=>{
+      const m = b + off(deg);
+      const T = t0 + dt,f = mf(m),life = rnd(1.8,2.5);
+      const g = ctx.createGain(),p = ctx.createStereoPanner(),c = ctx.createOscillator(),mo = ctx.createOscillator(),mg = ctx.createGain();
+      c.type = 'sine';c.frequency.value = f;
+      mo.type = 'sine';mo.frequency.value = f * 2;
+      mg.gain.setValueAtTime(f * .75,T);
+      mg.gain.exponentialRampToValueAtTime(f * .015,T + .5);
+      mo.connect(mg);mg.connect(c.frequency);
+
+      g.gain.setValueAtTime(0,T);
+      g.gain.linearRampToValueAtTime(.048 + i * .006,T + .02);
+      g.gain.exponentialRampToValueAtTime(.0004,T + life);
+
+      p.pan.value = Math.max(-1,Math.min(1,panBase + (i - 1.5) * .24));
+      c.connect(g);g.connect(p);p.connect(L.glass.br);
+      c.start(T);mo.start(T);
+      c.stop(T + life + .08);mo.stop(T + life + .08);
+      c.onended = ()=>{try{g.disconnect();p.disconnect();}catch(e){}};
+      dt += rnd(.18,.32);
+    });
+    phraseEnd = t0 + dt;
+    glassBusyUntil = Math.max(glassBusyUntil,phraseEnd + 2.2);
+  }else{
+    const pool = allowedMidi().filter(m=>m >= 64 && m <= 86);
+    const cnt = 2 + (Math.random() * 2 | 0);
+    let dt = 0;
+
+    for(let i = 0; i < cnt; i++){
+      const m = pool.length ? pool[Math.random() * pool.length | 0] : (bm() + 24);
+      const T = t0 + dt,f = mf(m),life = rnd(1.1,1.7);
+      const g = ctx.createGain(),p = ctx.createStereoPanner(),c = ctx.createOscillator(),mo = ctx.createOscillator(),mg = ctx.createGain();
+      c.type = 'sine';c.frequency.value = f;
+      mo.type = 'sine';mo.frequency.value = f * 2;
+      mg.gain.setValueAtTime(f * 1.1,T);
+      mg.gain.exponentialRampToValueAtTime(f * .02,T + .42);
+      mo.connect(mg);mg.connect(c.frequency);
+
+      g.gain.setValueAtTime(0,T);
+      g.gain.linearRampToValueAtTime(.058,T + .012);
+      g.gain.exponentialRampToValueAtTime(.0004,T + life);
+
+      p.pan.value = Math.max(-1,Math.min(1,panBase + i * .18));
+      c.connect(g);g.connect(p);p.connect(L.glass.br);
+      c.start(T);mo.start(T);
+      c.stop(T + life + .08);mo.stop(T + life + .08);
+      c.onended = ()=>{try{g.disconnect();p.disconnect();}catch(e){}};
+      dt += rnd(.26,.48);
+    }
+    phraseEnd = t0 + dt;
+    glassBusyUntil = Math.max(glassBusyUntil,phraseEnd + 1.5);
+  }
+}
+
+function starPool(){
+  const set = [0,1,2,4,5].map(i=>(S.key + off(i)) % 12),r = [];
+  for(let m = 81; m <= 103; m++) if(set.includes(m % 12)) r.push(m);
+  return r;
+}
+
+function playSingleStar(m,pk,pan,T,len){
+  const f = mf(m);
+  const E = Math.min(2.8,len || rnd(1.8,2.5));
+  const c = ctx.createOscillator(),mo = ctx.createOscillator(),mg = ctx.createGain();
+  const shimmer = ctx.createOscillator(),shG = ctx.createGain();
+  const g = ctx.createGain(),p = ctx.createStereoPanner();
+
+  c.type = 'sine';
+  c.frequency.value = f;
+  mo.type = 'sine';
+  mo.frequency.value = f * 2.756;
+  mg.gain.setValueAtTime(f * .85,T);
+  mg.gain.exponentialRampToValueAtTime(f * .015,T + Math.min(.65,E * .35));
+  mo.connect(mg);
+  mg.connect(c.frequency);
+
+  shimmer.type = 'sine';
+  shimmer.frequency.value = 6.5;
+  shG.gain.setValueAtTime(0,T);
+  shG.gain.linearRampToValueAtTime(4.5,T + .18);
+  shG.gain.exponentialRampToValueAtTime(.2,T + E);
+  shimmer.connect(shG);
+  shG.connect(c.detune);
+
+  g.gain.setValueAtTime(0,T);
+  g.gain.linearRampToValueAtTime(pk,T + .004);
+  g.gain.exponentialRampToValueAtTime(.00025,T + E);
+
+  p.pan.value = Math.max(-1,Math.min(1,pan));
+  c.connect(g);
+  g.connect(p);
+  p.connect(L.stars.br);
+
+  c.start(T);mo.start(T);shimmer.start(T);
+  c.stop(T + E + .08);mo.stop(T + E + .08);shimmer.stop(T + E + .08);
+  c.onended = ()=>{try{g.disconnect();p.disconnect();}catch(x){}};
+  return T + E;
+}
+
+function triggerStarTwinkle(){
+  const pool = starPool();
+  if(!pool.length) return;
+  const T = ctx.currentTime + .05;
+  const pan = rnd(-.78,.78);
+
+  if(Math.random() < 0.35){
+    const count = Math.random() < .65 ? 2 : 3;
+    const startIdx = Math.random() * Math.max(1,pool.length - count) | 0;
+    let tt = T;
+    for(let i = 0; i < count; i++){
+      const m = pool[startIdx + i];
+      const endT = playSingleStar(m,rnd(.055,.085),pan + i * .12,tt,rnd(1.6,2.2));
+      starsBusyUntil = Math.max(starsBusyUntil,endT + .2);
+      tt += rnd(.13,.22);
+    }
+  }else{
+    const m = pool[Math.random() * pool.length | 0];
+    const endT = playSingleStar(m,rnd(.07,.105),pan,T,rnd(1.9,2.6));
+    starsBusyUntil = Math.max(starsBusyUntil,endT + .25);
+  }
+}
+
+function triggerIceCrystalDust(){
+  if(!ctx || !L.stars) return;
+  const t0 = ctx.currentTime + .04;
+  const count = 9 + (Math.random() * 8 | 0);
+  const startPan = rnd(-.75,.75);
+  const panDir = startPan > 0 ? -1 : 1;
+
+  for(let i = 0; i < count; i++){
+    const dt = i * rnd(.045,.11) + rnd(0,.03);
+    const T = t0 + dt;
+    const freq = rnd(3400,7600);
+    const life = rnd(.16,.38);
+
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    const p = ctx.createStereoPanner();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq,T);
+    osc.frequency.exponentialRampToValueAtTime(freq * rnd(.92,1.06),T + life);
+
+    const pk = rnd(.009,.024) * Math.sin(Math.PI * (i + 1) / (count + 1));
+    g.gain.setValueAtTime(0,T);
+    g.gain.linearRampToValueAtTime(pk,T + .004);
+    g.gain.exponentialRampToValueAtTime(.00015,T + life);
+
+    p.pan.value = Math.max(-1,Math.min(1,startPan + panDir * (i / count) * rnd(.45,.95) + rnd(-.15,.15)));
+    osc.connect(g);
+    g.connect(p);
+    p.connect(L.stars.br);
+
+    osc.start(T);
+    osc.stop(T + life + .04);
+    osc.onended = ()=>{try{g.disconnect();p.disconnect();}catch(e){}};
+  }
+}
+
+function changeCoreColor(fade){
+  const list = COLORS[S.mode] || COLORS.maj;
+  const others = list.filter(c=>c !== S.color);
+  S.color = others.length ? others[Math.random() * others.length | 0] : list[0];
+  active.forEach(a=>a.rel(fade));
+  active = [spawnTapeCore(fade)];
+  if(airFilt){
+    airFilt.frequency.setTargetAtTime(mf(bm() + 36),ctx.currentTime,2.5);
+  }
+}
+
+function applyImmediateKeyChange(){
+  clearMorphTimers();
+  const fade = 3.0;
+  S.color = 'base';
+  active.forEach(a=>a.rel(fade));
+  active = [spawnTapeCore(fade)];
+  triggerWarmChord(fade);
+  snd.key = S.key;
+  snd.mode = S.mode;
+  nextColorAt = ctx.currentTime + EVO_BASE * (.85 + Math.random() * .35);
+}
+
+const TR = {
+  soft:{
+    totalMs: 10500,
+    chordShiftMs: 3600,
+    constellationStartMs: 5600,
+    constellationStepMs: 360,
+    riser: .035,
+    sw: 1.14,
+    rv: 1.42,
+    starCount: 7
+  },
+  epic:{
+    totalMs: 14000,
+    chordShiftMs: 4800,
+    constellationStartMs: 7400,
+    constellationStepMs: 420,
+    riser: .062,
+    sw: 1.24,
+    rv: 1.68,
+    starCount: 10
+  }
+};
+const pcs = (k,m) => (MODES[m] || MODES.maj).map(i=>(k + i) % 12);
+
+function morph(){
+  clearMorphTimers();
+  isMorphing = true;
+  const P = TR[S.tr] || TR.soft;
+  const prevPcs = pcs(snd.key,snd.mode);
+  const nextPcs = pcs(S.key,S.mode);
+
+  let bridgePcs = prevPcs.filter(x=>nextPcs.includes(x));
+  if(bridgePcs.length < 2) bridgePcs = [0,2,Math.min(4,nextPcs.length - 1)].map(i=>nextPcs[i]);
+
+  const bridgePool = [];
+  for(let m = 64; m <= 84; m++) if(bridgePcs.includes(m % 12)) bridgePool.push(m);
+  const bridgeNotes = [...new Set(Array.from({length:4},(_,i)=>bridgePool[Math.round(i * (bridgePool.length - 1) / 3)]))];
+
+  bridgeNotes.forEach((m,i)=>{
+    scheduleMorph(()=>{
+      const T = ctx.currentTime,f = mf(m),life = 2.4;
+      const g = ctx.createGain(),p = ctx.createStereoPanner(),o = ctx.createOscillator();
+      o.type = 'sine';o.frequency.value = f;
+      g.gain.setValueAtTime(0,T);
+      g.gain.linearRampToValueAtTime(.045,T + .03);
+      g.gain.exponentialRampToValueAtTime(.0004,T + life);
+      p.pan.value = (i - 1.5) * .35;
+      o.connect(g);g.connect(p);p.connect(L.glass.br);
+      o.start(T);o.stop(T + life + .08);
+      o.onended = ()=>{try{g.disconnect();p.disconnect();}catch(e){}};
+    },400 + i * 620);
+  });
+
+  const T0 = ctx.currentTime,ns = ctx.createBufferSource(),bp = ctx.createBiquadFilter(),rg = ctx.createGain();
+  const totalSec = P.totalMs / 1000;
+  ns.buffer = getNoise();ns.loop = true;
+  bp.type = 'bandpass';bp.Q.value = 3.8;
+  bp.frequency.setValueAtTime(380,T0);
+  bp.frequency.exponentialRampToValueAtTime(3400,T0 + totalSec * .85);
+  rg.gain.setValueAtTime(0,T0);
+  rg.gain.linearRampToValueAtTime(P.riser,T0 + totalSec * .55);
+  rg.gain.linearRampToValueAtTime(0,T0 + totalSec);
+  ns.connect(bp);bp.connect(rg);rg.connect(bus);
+  ns.start(T0);ns.stop(T0 + totalSec + .2);
+
+  const c = ctx.currentTime;
+  ['warm','glass','comet','stars'].forEach(q=>{
+    if(L[q]) L[q].o.gain.setTargetAtTime(effectiveLayerGain(q) * P.sw,c,2.2);
+  });
+  wet.gain.setTargetAtTime(S.space * 1.65 * P.rv,c,2.0);
+
+  scheduleMorph(()=>{
+    const fade = 3.6;
+    S.color = 'base';
+    active.forEach(a=>a.rel(fade));
+    active = [spawnTapeCore(fade)];
+    triggerWarmChord(fade);
+    snd.key = S.key;
+    snd.mode = S.mode;
+    nextColorAt = ctx.currentTime + EVO_BASE * (.9 + Math.random() * .35);
+    if(airFilt){
+      airFilt.frequency.setTargetAtTime(mf(bm() + 36),ctx.currentTime,3.0);
+    }
+  },P.chordShiftMs);
+
+  const newStarPool = [];
+  const starSet = [0,1,2,4,5].map(i=>(S.key + off(i)) % 12);
+  for(let m = 79; m <= 103; m++) if(starSet.includes(m % 12)) newStarPool.push(m);
+
+  const constellation = [];
+  const stepSpan = Math.max(1,Math.floor((newStarPool.length - 1) / Math.max(1,P.starCount - 1)));
+  for(let i = 0; i < P.starCount; i++){
+    const idx = Math.min(newStarPool.length - 1,i * stepSpan + (i % 2 === 1 ? 1 : 0));
+    if(newStarPool[idx] != null) constellation.push(newStarPool[idx]);
+  }
+  const uniqConstellation = [...new Set(constellation)];
+
+  uniqConstellation.forEach((m,i)=>{
+    const delayMs = P.constellationStartMs + i * P.constellationStepMs + (i * 25);
+    scheduleMorph(()=>{
+      const T = ctx.currentTime;
+      const isLast = i === uniqConstellation.length - 1;
+      const pan = Math.sin((i / Math.max(1,uniqConstellation.length - 1) - .5) * Math.PI) * .78;
+      const pk = isLast ? .085 : (.048 + .028 * (i / uniqConstellation.length));
+      const len = isLast ? 3.2 : rnd(2.0,2.6);
+      playSingleStar(m,pk,pan,T,len);
+      starsBusyUntil = Math.max(starsBusyUntil,T + len + .5);
+    },delayMs);
+  });
+
+  scheduleMorph(()=>{
+    isMorphing = false;
+    const c2 = ctx.currentTime;
+    ['warm','glass','comet','stars'].forEach(q=>{
+      if(L[q]) L[q].o.gain.setTargetAtTime(effectiveLayerGain(q),c2,2.5);
+    });
+    wet.gain.setTargetAtTime(S.space * 1.65,c2,2.5);
+    ev.stars = c2 + rnd(10,16);
+    ev.glass = c2 + rnd(8,14);
+  },P.totalMs);
+}
+
+function setSpace(tc){
+  if(!ctx) return;
+  const CP = [1.22,1.24,1,.84,.74];
+  const t = ctx.currentTime,x = S.space * 4,i = Math.min(3,x | 0);
+  const tau = tc || .2;
+  wet.gain.setTargetAtTime(S.space * 1.65,t,tau);
+  dry.gain.setTargetAtTime(1 - S.space * .42,t,tau);
+  comp.gain.setTargetAtTime(CP[i] + (CP[i + 1] - CP[i]) * (x - i),t,tau);
+  const w = Math.min(1,S.space * 2);
+  gS.gain.setTargetAtTime(w,t,tau);
+  gM.gain.setTargetAtTime(1 - w,t,tau);
+}
+
+function tick(){
+  if(!running || !ctx) return;
+  const t = ctx.currentTime;
+
+  if(!isMorphing && t >= nextColorAt){
+    changeCoreColor(Math.min(5.5,EVO_BASE * .25));
+    nextColorAt = t + EVO_BASE * (.8 + Math.random() * .45);
+  }
+
+  if(!isMorphing && t >= (up.warm || 0) && t >= nextWarmAt && t >= warmBusyUntil){
+    triggerWarmChord(2.6);
+    nextWarmAt = t + Math.max(9,EVO_BASE * .6) + rnd(2,6);
+  }
+
+  if(!isMorphing && t >= nextIceCrackAt){
+    triggerLakeIceCrack();
+    nextIceCrackAt = t + rnd(18,34);
+  }
+
+  if(!isMorphing && t >= nextRadioAt){
+    triggerPolarRadioSweep();
+    nextRadioAt = t + rnd(22,42);
+  }
+
+  if(!isMorphing && t >= (up.glass || 0) && t >= (ev.glass || 0) && t >= glassBusyUntil){
+    triggerGlassArp();
+    ev.glass = t + rnd(18,26);
+  }
+
+  if(!isMorphing && t >= (up.comet || 0) && t >= (ev.comet || 0) && t >= cometBusyUntil){
+    triggerDistantVoice();
+    ev.comet = t + rnd(34,52);
+  }
+
+  if(!isMorphing && t >= (up.stars || 0) && t >= (ev.stars || 0) && t >= starsBusyUntil){
+    triggerStarTwinkle();
+    ev.stars = t + rnd(14,24);
+  }
+
+  if(!isMorphing && t >= (up.stars || 0) && t >= nextIceDustAt){
+    triggerIceCrystalDust();
+    nextIceDustAt = t + rnd(19,34);
+  }
+}
+
+function start(){
+  if(running) return;
+  setStatus('');
+  clearTimeout(closeTm);
+  clearMorphTimers();
+
+  if(ctx){
+    const old = ctx;
+    ctx = null;
+    try{old.close().catch(()=>{});}catch(e){}
+  }
+
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC){
+    setStatus(T[lang].audioErr);
+    return;
+  }
+
+  try{
+    try{ctx = new AC({latencyHint:'playback'});}catch(x){ctx = new AC();}
+    ctx.resume().catch(()=>{});
+
+    const t0 = ctx.currentTime;
+    W = {
+      a:wave(vow([[1150,1],[2650,.65],[3600,.24]]),40),
+      o:wave(vow([[760,1],[1380,.52],[3150,.16]]),40)
+    };
+
+    const dyn = ctx.createDynamicsCompressor();
+    dyn.threshold.value = -19;
+    dyn.knee.value = 18;
+    dyn.ratio.value = 2.8;
+    dyn.attack.value = .03;
+    dyn.release.value = .38;
+
+    const rev = ctx.createConvolver();
+    rev.buffer = ir(6.2);
+    const revHp = ctx.createBiquadFilter();revHp.type = 'highpass';revHp.frequency.value = 250;
+
+    mst = ctx.createGain();
+    mst.gain.setValueAtTime(1,t0);
+
+    bus = ctx.createGain();
+    rvBus = ctx.createGain();
+    dry = ctx.createGain();
+    wet = ctx.createGain();
+    comp = ctx.createGain();
+
+    bus.connect(dry);
+    bus.connect(rvBus);
+    rvBus.connect(revHp);
+    revHp.connect(rev);
+    rev.connect(wet);
+    dry.connect(dyn);
+    wet.connect(dyn);
+    dyn.connect(comp);
+
+    gS = ctx.createGain();
+    gM = ctx.createGain();
+    const sp = ctx.createChannelSplitter(2),mg = ctx.createChannelMerger(2);
+    const ml = ctx.createGain(),mr = ctx.createGain();
+    ml.gain.value = .5;mr.gain.value = .5;
+    comp.connect(gS);gS.connect(mst);
+    comp.connect(sp);sp.connect(ml,0);sp.connect(mr,1);
+    ml.connect(mg,0,0);ml.connect(mg,0,1);mr.connect(mg,0,0);mr.connect(mg,0,1);
+    mg.connect(gM);gM.connect(mst);
+    mst.connect(ctx.destination);
+
+    setSpace();
+
+    const rvSendAmt = {sub:0.25,warm:0.85,glass:0.85,comet:1.25,stars:1.1,air:0.4};
+    L = {};
+    for(const k in REF){
+      if(k === 'space') continue;
+      const o = ctx.createGain(),br = ctx.createGain(),rvS = ctx.createGain();
+      if(k === 'air'){
+        o.gain.setValueAtTime(0,t0);
+        o.gain.linearRampToValueAtTime(effectiveLayerGain(k),t0 + 4.5);
+      }else{
+        o.gain.value = effectiveLayerGain(k);
+      }
+      br.gain.value = 1;
+      rvS.gain.value = rvSendAmt[k] ?? 0.5;
+      br.connect(o);
+      o.connect(bus);
+      o.connect(rvS);
+      rvS.connect(rvBus);
+      L[k] = {o,br,rvS};
+    }
+
+    warmFilt = ctx.createBiquadFilter();
+    warmFilt.type = 'lowpass';
+    warmFilt.frequency.value = PAD_CFG.cutoffHz;
+    warmFilt.Q.value = PAD_CFG.resonance;
+
+    const padDrive = ctx.createWaveShaper();
+    padDrive.curve = mkDriveCurve(PAD_CFG.warmth);
+
+    const padPocket = ctx.createBiquadFilter();
+    padPocket.type = 'peaking';
+    padPocket.frequency.value = 3200;
+    padPocket.Q.value = 1.4;
+    padPocket.gain.value = -4.5;
+
+    const padChDry = ctx.createGain(),padChWet = ctx.createGain();
+    padChDry.gain.value = 1 - PAD_CFG.chorus * .25;
+    padChWet.gain.value = PAD_CFG.chorus * .55;
+    padChWetNode = padChWet;
+
+    const chDlyL = ctx.createDelay(.05),chDlyR = ctx.createDelay(.05);
+    chDlyL.delayTime.value = .016;
+    chDlyR.delayTime.value = .021;
+
+    const chPanL = ctx.createStereoPanner(),chPanR = ctx.createStereoPanner();
+    chPanL.pan.value = -.85;
+    chPanR.pan.value = .85;
+
+    const chLfo = ctx.createOscillator(),chDepthL = ctx.createGain(),chDepthR = ctx.createGain();
+    chLfo.frequency.value = .35;
+    chDepthL.gain.value = .0035;
+    chDepthR.gain.value = -.0035;
+    chLfo.connect(chDepthL);chDepthL.connect(chDlyL.delayTime);
+    chLfo.connect(chDepthR);chDepthR.connect(chDlyR.delayTime);
+    chLfo.start(t0);
+
+    const padLowCut = ctx.createBiquadFilter();
+    padLowCut.type = 'highpass';
+    padLowCut.frequency.value = 135;
+    padLowCut.Q.value = .65;
+
+    const padOut = ctx.createGain();
+    warmFilt.connect(padDrive);
+    padDrive.connect(padPocket);
+    padPocket.connect(padChDry);padChDry.connect(padOut);
+    padPocket.connect(chDlyL);chDlyL.connect(chPanL);chPanL.connect(padChWet);
+    padPocket.connect(chDlyR);chDlyR.connect(chPanR);chPanR.connect(padChWet);
+    padChWet.connect(padOut);
+    padOut.connect(padLowCut);
+    padLowCut.connect(L.warm.br);
+
+    const padLfo = ctx.createOscillator(),padLfoGain = ctx.createGain();
+    padLfo.type = 'sine';
+    padLfo.frequency.value = PAD_CFG.lfoRate;
+    padLfoGain.gain.value = PAD_CFG.cutoffHz * .55 * PAD_CFG.lfoDepth;
+    padLfo.connect(padLfoGain);
+    padLfoGain.connect(warmFilt.frequency);
+    padLfo.start(t0);
+
+    const ns = ctx.createBufferSource();
+    ns.buffer = getNoise();
+    ns.loop = true;
+    const f1 = ctx.createBiquadFilter();f1.type = 'bandpass';f1.frequency.value = 1350;f1.Q.value = .7;
+    const lfoAir = ctx.createOscillator(),lfoAirG = ctx.createGain();
+    lfoAir.frequency.value = .045;lfoAirG.gain.value = 650;
+    lfoAir.connect(lfoAirG);lfoAirG.connect(f1.frequency);lfoAir.start(t0);
+
+    airFilt = ctx.createBiquadFilter();airFilt.type = 'bandpass';airFilt.Q.value = 28;airFilt.frequency.value = mf(bm() + 36);
+    const gAir1 = ctx.createGain();gAir1.gain.value = .28;
+    const gAir2 = ctx.createGain();gAir2.gain.value = .72;
+    ns.connect(f1);f1.connect(gAir1);gAir1.connect(L.air.br);
+    ns.connect(airFilt);airFilt.connect(gAir2);gAir2.connect(L.air.br);
+    ns.start(t0);
+
+    running = true;
+    document.body.classList.add('live');
+    S.color = 'base';
+    snd.key = S.key;
+    snd.mode = S.mode;
+
+    warmBusyUntil = 0;cometBusyUntil = 0;glassBusyUntil = 0;starsBusyUntil = 0;
+    warmVoices = [];
+    active = [spawnTapeCore(3.2)];
+    triggerWarmChord(3.4);
+
+    up = {
+      warm:t0 + 3.0,
+      glass:t0 + 5.5,
+      comet:t0 + 12.0,
+      stars:t0 + 4.0
+    };
+    ev = {
+      glass:t0 + 6.5,
+      comet:t0 + 14.0,
+      stars:t0 + 4.5
+    };
+    nextWarmAt = t0 + Math.max(9,EVO_BASE * .6);
+    nextColorAt = t0 + EVO_BASE * .9;
+    nextIceCrackAt = t0 + rnd(8,15);
+    nextRadioAt = t0 + rnd(13,22);
+    nextIceDustAt = t0 + rnd(9,16);
+
+    $('#chord').textContent = activeChordReadout();
+    $('#go').textContent = T[lang].stop;
+
+    tk = setInterval(tick,500);
+  }catch(err){
+    running = false;
+    document.body.classList.remove('live');
+    $('#go').textContent = T[lang].play;
+    setStatus(T[lang].audioErr);
+  }
+}
+
+function stop(){
+  running = false;
+  document.body.classList.remove('live');
+  clearInterval(tk);
+  clearMorphTimers();
+  stopPrevVoice = null;
+  padChWetNode = null;
+
+  const c = ctx;
+  if(!c) return;
+  const t = c.currentTime;
+  for(const k in L){
+    const g = L[k].o.gain;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(g.value,t);
+    g.linearRampToValueAtTime(0,t + (k === 'air' ? 5.5 : 4.2));
+  }
+  mst.gain.cancelScheduledValues(t);
+  mst.gain.setValueAtTime(mst.gain.value,t);
+  mst.gain.linearRampToValueAtTime(0,t + 5.8);
+
+  closeTm = setTimeout(()=>{
+    if(ctx === c){
+      try{c.close().catch(()=>{});}catch(e){}
+      ctx = null;
+    }
+  },6100);
+
+  active = [];
+  warmVoices = [];
+  L = {};
+  $('#go').textContent = T[lang].play;
+}
+
+/* ====== ДВОКІЛЬЦЕВИЙ ДІАЛ ТА ЛАДИ ====== */
+function targetKeyForMode(modeKey){
+  if(modeKey === 'dor'){
+    return S.isMin ? S.key : ((S.majKey + 9) % 12);
+  }
+  if(modeKey === 'lyd' || modeKey === 'mix' || modeKey === 'pen'){
+    return S.isMin ? ((S.key + 3) % 12) : S.key;
+  }
+  return S.key;
+}
+
+function selectBottomMode(modeKey){
+  const nextKey = targetKeyForMode(modeKey);
+  S.key = nextKey;
+  if(modeKey === 'dor'){
+    S.isMin = true;
+    S.majKey = (nextKey + 3) % 12;
+  }else if(modeKey === 'lyd' || modeKey === 'mix' || modeKey === 'pen'){
+    S.isMin = false;
+    S.majKey = nextKey;
+  }
+  S.mode = modeKey;
+  refresh();
+}
+
+function modeSampleChords(modeKey){
+  const kIdx = targetKeyForMode(modeKey);
+  const arr = MODES[modeKey] || MODES.maj;
+  const len = arr.length;
+  if(modeKey === 'pen'){
+    return [0,1,2,3].map(i=>NN[(kIdx + arr[i % len]) % 12]).join(' ');
+  }
+  const degsToShow = modeKey === 'lyd' ? [0,1,4] : [0,3,6];
+  return degsToShow.map(d=>{
+    const rSemi = arr[d % len];
+    const tSemi = arr[(d + 2) % len] + (d + 2 >= len ? 12 : 0);
+    const fSemi = arr[(d + 4) % len] + (d + 4 >= len ? 12 : 0);
+    const rootNote = NN[(kIdx + rSemi) % 12];
+    const thirdDiff = tSemi - rSemi;
+    const fifthDiff = fSemi - rSemi;
+    if(thirdDiff === 3 && fifthDiff === 7) return rootNote + 'm';
+    return rootNote + (fifthDiff === 6 ? 'dim' : '');
+  }).join(' ');
+}
+
+function updateModeHints(){
+  document.querySelectorAll('#modes button').forEach(b=>{
+    const m = b.dataset.m;
+    const lbl = T[lang][m] || MN[m];
+    const chordsText = modeSampleChords(m);
+    let lblEl = b.querySelector('.m-lbl');
+    let chordsEl = b.querySelector('.m-chords');
+    if(!lblEl || !chordsEl){
+      b.innerHTML = `<span class="m-lbl"></span><span class="m-chords"></span>`;
+      lblEl = b.querySelector('.m-lbl');
+      chordsEl = b.querySelector('.m-chords');
+    }
+    if(lblEl.textContent !== lbl) lblEl.textContent = lbl;
+    if(chordsEl.textContent !== chordsText) chordsEl.textContent = chordsText;
+  });
+}
+
+function activeChordReadout(){
+  if(S.mode === 'dor' || S.mode === 'min') return NN[S.key] + 'm';
+  if(S.mode === 'lyd') return NN[S.key] + ' lyd';
+  if(S.mode === 'mix') return NN[S.key] + '7';
+  if(S.mode === 'pen') return NN[S.key] + (S.isMin ? 'm5' : '5');
+  return NN[S.key];
+}
+
+function refresh(){
+  setHue();
+  const activeMinKey = (S.majKey + 9) % 12;
+  document.querySelectorAll('#dial .k-maj').forEach(b=>{
+    const k = +b.dataset.k;
+    b.setAttribute('aria-pressed',!S.isMin && k === S.majKey);
+  });
+  document.querySelectorAll('#dial .k-min').forEach(b=>{
+    const mk = +b.dataset.mk;
+    b.setAttribute('aria-pressed',S.isMin && mk === activeMinKey);
+  });
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m === S.mode));
+  updateModeHints();
+  $('#chord').textContent = activeChordReadout();
+
+  if(running && (snd.key !== S.key || snd.mode !== S.mode)){
+    if(S.tr === 'off') applyImmediateKeyChange();
+    else morph();
+  }
+}
+
+NN.forEach((nm,i)=>{
+  const a = i / 12 * 2 * Math.PI;
+  const sinA = Math.sin(a),cosA = Math.cos(a);
+
+  const bMaj = document.createElement('button');
+  bMaj.type = 'button';
+  bMaj.className = 'k-maj';
+  bMaj.textContent = nm;
+  bMaj.dataset.k = i;
+  bMaj.style.left = (50 + 42.8 * sinA) + '%';
+  bMaj.style.top = (50 - 42.8 * cosA) + '%';
+  bMaj.onclick = ()=>{
+    S.majKey = i;
+    S.isMin = false;
+    S.key = i;
+    S.mode = 'maj';
+    refresh();
+  };
+  $('#dial').appendChild(bMaj);
+
+  const minIdx = (i + 9) % 12;
+  const bMin = document.createElement('button');
+  bMin.type = 'button';
+  bMin.className = 'k-min';
+  bMin.textContent = NN[minIdx] + 'm';
+  bMin.dataset.mk = minIdx;
+  bMin.style.left = (50 + 26.8 * sinA) + '%';
+  bMin.style.top = (50 - 26.8 * cosA) + '%';
+  bMin.onclick = ()=>{
+    S.majKey = i;
+    S.isMin = true;
+    S.key = minIdx;
+    S.mode = 'min';
+    refresh();
+  };
+  $('#dial').appendChild(bMin);
+});
+
+BOTTOM_MODES.forEach(m=>{
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.m = m;
+  b.onclick = ()=>selectBottomMode(m);
+  $('#modes').appendChild(b);
+});
+
+function row(host,name,min,max,step,val,fmt,fn){
+  const l = document.createElement('label');
+  l.className = 'slider-row';
+  const s = document.createElement('span'),i = document.createElement('input'),o = document.createElement('span');
+  s.dataset.t = name;
+  i.type = 'range';
+  i.min = min;
+  i.max = max;
+  i.step = step;
+  i.value = val;
+  o.textContent = fmt(val);
+  UPD.push(()=>{o.textContent = fmt(+i.value);});
+  i.oninput = ()=>{o.textContent = fmt(+i.value); fn(+i.value);};
+  l.append(s,i,o);
+  $(host).appendChild(l);
+}
+
+Object.keys(REF).forEach(k=>{
+  const [g,p] = REF[k],mx = g * 100 / Math.max(1,p);
+  row('#layers',k,0,100,1,p,v=>{
+    if(k === 'space'){
+      const extra = (1 - S.horizon) * 22;
+      return String(Math.min(100,Math.round(v + extra)));
+    }
+    return String(Math.round(v));
+  },v=>{
+    if(k === 'space'){
+      S.baseSpace = v / 100;
+      const extra = (1 - S.horizon) * 0.22;
+      S.space = Math.min(1,Math.max(0,S.baseSpace + extra));
+      if(running) setSpace(.12);
+      return;
+    }
+    const gv = v / 100 * mx;
+    S.vol[k] = gv;
+    if(running && L[k]){
+      L[k].o.gain.setTargetAtTime(effectiveLayerGain(k),ctx.currentTime,.1);
+    }
+  });
+});
+
+function createHorizonControl(host){
+  const box = document.createElement('div');
+  box.className = 'horizon-wrap';
+
+  const title = document.createElement('div');
+  title.className = 'horizon-title';
+  title.dataset.t = 'horizon';
+
+  const dial = document.createElement('div');
+  dial.className = 'horizon-dial';
+  dial.tabIndex = 0;
+  dial.setAttribute('role','slider');
+  dial.setAttribute('aria-valuemin','0');
+  dial.setAttribute('aria-valuemax','100');
+
+  const R = 28,C = 2 * Math.PI * R,ARC = 0.75;
+  const dashTotal = C * ARC;
+  dial.innerHTML = `
+    <svg viewBox="0 0 66 66">
+      <circle cx="33" cy="33" r="${R}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3.5"
+        stroke-dasharray="${dashTotal} ${C}" stroke-linecap="round" transform="rotate(135 33 33)"/>
+      <circle class="horizon-arc" cx="33" cy="33" r="${R}" fill="none" stroke="currentColor" stroke-width="3.5"
+        stroke-dasharray="0 ${C}" stroke-linecap="round" transform="rotate(135 33 33)" style="color:var(--acc)"/>
+    </svg>
+    <div class="horizon-cap"><div class="horizon-ptr"></div></div>
+  `;
+
+  const valEl = document.createElement('div');
+  valEl.className = 'horizon-val';
+
+  const arcEl = dial.querySelector('.horizon-arc');
+  const ptrEl = dial.querySelector('.horizon-ptr');
+
+  const renderHorizon = () => {
+    const n = Math.min(1,Math.max(0,S.horizon));
+    const pct = Math.round(n * 100);
+    const angle = -135 + n * 270;
+    arcEl.setAttribute('stroke-dasharray',`${dashTotal * n} ${C}`);
+    ptrEl.style.transform = `rotate(${angle}deg)`;
+    valEl.textContent = String(pct);
+    dial.setAttribute('aria-valuenow',String(pct));
+  };
+  UPD.push(renderHorizon);
+  renderHorizon();
+
+  const updateHorizon = (nextN) => {
+    S.horizon = Math.min(1,Math.max(0,nextN));
+    syncHorizonAndSpace(.12);
+  };
+
+  let dragStartY = 0,dragStartNorm = 0,dragging = false;
+  dial.addEventListener('pointerdown',e=>{
+    e.preventDefault();
+    dragging = true;
+    dragStartY = e.clientY;
+    dragStartNorm = S.horizon;
+    dial.setPointerCapture(e.pointerId);
+  });
+  dial.addEventListener('pointermove',e=>{
+    if(!dragging) return;
+    updateHorizon(dragStartNorm + (dragStartY - e.clientY) / 110);
+  });
+  const endDrag = () => {dragging = false;};
+  dial.addEventListener('pointerup',endDrag);
+  dial.addEventListener('pointercancel',endDrag);
+
+  dial.addEventListener('wheel',e=>{
+    e.preventDefault();
+    updateHorizon(S.horizon + (e.deltaY < 0 ? 0.02 : -0.02));
+  },{passive:false});
+
+  dial.addEventListener('keydown',e=>{
+    let d = 0;
+    if(e.key === 'ArrowUp' || e.key === 'ArrowRight') d = 0.02;
+    else if(e.key === 'ArrowDown' || e.key === 'ArrowLeft') d = -0.02;
+    else if(e.shiftKey && (e.key === 'ArrowUp' || e.key === 'ArrowRight')) d = 0.1;
+    else if(e.shiftKey && (e.key === 'ArrowDown' || e.key === 'ArrowLeft')) d = -0.1;
+    if(d !== 0){
+      e.preventDefault();
+      updateHorizon(S.horizon + d);
+    }
+  });
+
+  box.append(title,dial,valEl);
+  $(host).appendChild(box);
+}
+
+createHorizonControl('#horizonMount');
+
+['off','soft','epic'].forEach(m=>{
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.t = 'tr_' + m;
+  b.dataset.tm = m;
+  b.onclick = ()=>{
+    S.tr = m;
+    try{localStorage.setItem('tr',m);}catch(e){}
+    trUI();
+  };
+  $('#trs').appendChild(b);
+});
+const trUI = ()=>document.querySelectorAll('#trs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tm === S.tr));
+
+$('#go').onclick = ()=>running ? stop() : start();
+document.querySelectorAll('.lang button').forEach(b=>{
+  b.onclick = ()=>{
+    lang = b.dataset.l;
+    try{localStorage.setItem('lang',lang);}catch(e){}
+    apply();
+  };
+});
+
+$('#qrMount').innerHTML = buildQrSvg(JAR_URL);
+$('#copyCard').onclick = ()=>{
+  const btn = $('#copyCard');
+  const mark = ()=>{
+    btn.dataset.done = '1';
+    btn.textContent = T[lang].copied;
+    setTimeout(()=>{delete btn.dataset.done; btn.textContent = T[lang].copy;},1800);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(CARD_NUM).then(mark).catch(()=>{});
+  }
+};
+
+document.addEventListener('visibilitychange',()=>{
+  if(running && ctx && ctx.state !== 'running'){
+    ctx.resume().catch(()=>{});
+  }
+});
+
+apply();
+trUI();
+refresh();
+</script>
+</body>
+</html>
